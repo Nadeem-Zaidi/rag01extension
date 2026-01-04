@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  height: 520px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+  background: #f9fafb;
+  border-radius:12px ;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 14px;
+  background:#537def;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 80%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.user {
+  background:#537def;
+  color: white;
+  margin-left: auto;
+  width: fit-content;
+  border-radius: 5px;
+}
+
+.bot {
+  background: #dadada;
+  color: #111827;
+  margin-right: auto;
+  border-radius: 5px;
+  margin-top: 10px;
+  width: fit-content;
+  position: relative;
+}
+
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+.chat-input textarea {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background:#537def;
+  color: white;
+  cursor: pointer;
+}
+
+
+.loading {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: #6b7280; /* neutral gray */
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: typingBlink 1.4s infinite both;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBlink {
+  0% {
+    opacity: 0.3;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+.message-text p {
+  margin: 0;
+}
+
+.message-text p + p {
+  margin-top: 6px;
+}
+
+.message-text ul,
+.message-text ol {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.message-text li {
+  margin-bottom: 4px;
+}
+
+

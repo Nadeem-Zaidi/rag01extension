@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Maximo Chat Assistant",
+  "version": "1.0",
+  "description": "Maximo Chat Assistant",
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "permissions": ["storage"],
+
+  "host_permissions": [
+    "https://your-api-domain.com/*"
+  ]
+}
