@@ -8,9 +8,12 @@ body {
   height: 520px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont;
   background: #f9fafb;
-  border-radius:12px ;
+  border-radius: 12px;
 }
 
+/* ===============================
+   Chat Layout
+================================ */
 .chat-container {
   display: flex;
   flex-direction: column;
@@ -21,7 +24,7 @@ body {
 
 .chat-header {
   padding: 14px;
-  background:#537def;
+  background: #537def;
   color: white;
   font-weight: 600;
   text-align: center;
@@ -31,8 +34,12 @@ body {
   flex: 1;
   padding: 12px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
+/* ===============================
+   Message Bubbles
+================================ */
 .message {
   max-width: 80%;
   padding: 10px 12px;
@@ -40,10 +47,13 @@ body {
   border-radius: 10px;
   font-size: 14px;
   line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .user {
-  background:#537def;
+  background: #537def;
   color: white;
   margin-left: auto;
   width: fit-content;
@@ -60,7 +70,84 @@ body {
   position: relative;
 }
 
+/* ===============================
+   Markdown Content
+================================ */
+.message-text {
+  max-width: 100%;
+}
 
+/* Paragraphs */
+.message-text p {
+  margin: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.message-text p + p {
+  margin-top: 6px;
+}
+
+/* Lists */
+.message-text ul,
+.message-text ol {
+  margin: 6px 0;
+  padding-left: 18px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.message-text li {
+  margin-bottom: 4px;
+}
+
+/* ===============================
+   Code / XML Blocks
+================================ */
+.message-text pre {
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+
+  background: #1f2933;
+  color: #e5e7eb;
+  font-size: 12px;
+  line-height: 1.4;
+
+  white-space: pre-wrap;       /* 👈 wrap long lines */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  overflow-x: auto;
+}
+
+/* Inline code */
+.message-text code {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Scrollbar styling (optional but nice) */
+.message-text pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.message-text pre::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 4px;
+}
+
+/* ===============================
+   Input Area
+================================ */
 .chat-input {
   display: flex;
   padding: 10px;
@@ -75,6 +162,7 @@ body {
   border-radius: 8px;
   background: #f3f4f6;
   outline: none;
+  resize: none;
 }
 
 .chat-input button {
@@ -82,17 +170,18 @@ body {
   padding: 10px 14px;
   border: none;
   border-radius: 8px;
-  background:#537def;
+  background: #537def;
   color: white;
   cursor: pointer;
 }
 
-
+/* ===============================
+   Typing Indicator
+================================ */
 .loading {
   font-style: italic;
   opacity: 0.7;
 }
-
 
 .typing {
   display: flex;
@@ -103,7 +192,7 @@ body {
 .typing-dot {
   width: 6px;
   height: 6px;
-  background: #6b7280; /* neutral gray */
+  background: #6b7280;
   border-radius: 50%;
   opacity: 0.4;
   animation: typingBlink 1.4s infinite both;
@@ -130,23 +219,3 @@ body {
     opacity: 0.3;
   }
 }
-
-.message-text p {
-  margin: 0;
-}
-
-.message-text p + p {
-  margin-top: 6px;
-}
-
-.message-text ul,
-.message-text ol {
-  margin: 6px 0;
-  padding-left: 18px;
-}
-
-.message-text li {
-  margin-bottom: 4px;
-}
-
-

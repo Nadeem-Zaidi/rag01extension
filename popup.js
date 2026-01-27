@@ -72,7 +72,7 @@ async function api_post_request(url,body_content){
 }
 
 async function noRag(text){
-  const url="http://localhost:3000/api/chat/details"
+  const url="http://3.110.185.200:3000/api/chat/details"
   const noRagInText=text.includes("NORAGEXPLANATION")
   if(noRagInText){
     const textIntoList=text.split("-")
@@ -90,7 +90,7 @@ async function sendMessage()  {
   loadingMsg.classList.add("loading");
 
   try {
-    const url="http://65.2.80.27:3000/api/chat/"
+    const url="http://3.110.185.200:3000/api/chat/"
     
     const res=await api_post_request(url,{ question: user_text })
     loadingMsg.remove();
